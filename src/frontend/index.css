@@ -1,0 +1,299 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Orbitron";
+  src: url("/assets/fonts/Geist Mono.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrains Mono.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+}
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Jarvis HUD Color Palette — pure dark with neon cyan/blue accents */
+    --background: 0.06 0 0;
+    --foreground: 0.9 0.12 200;
+    --card: 0.08 0.01 220;
+    --card-foreground: 0.9 0.12 200;
+    --popover: 0.1 0.01 220;
+    --popover-foreground: 0.9 0.12 200;
+
+    /* Primary = Neon Blue button */
+    --primary: 0.55 0.22 250;
+    --primary-foreground: 0.98 0 0;
+
+    /* Secondary = dark panel */
+    --secondary: 0.1 0.02 220;
+    --secondary-foreground: 0.9 0.12 200;
+
+    /* Muted = subdued cyan */
+    --muted: 0.12 0.02 220;
+    --muted-foreground: 0.6 0.1 200;
+
+    /* Accent = neon cyan */
+    --accent: 0.88 0.2 195;
+    --accent-foreground: 0.06 0 0;
+
+    /* Destructive */
+    --destructive: 0.65 0.26 22;
+    --destructive-foreground: 0.98 0 0;
+
+    /* Border: subtle cyan tint */
+    --border: 0.25 0.05 210;
+    --input: 0.15 0.03 210;
+    --ring: 0.88 0.2 195;
+
+    /* Chart */
+    --chart-1: 0.55 0.22 250;
+    --chart-2: 0.88 0.2 195;
+    --chart-3: 0.65 0.2 170;
+    --chart-4: 0.7 0.18 220;
+    --chart-5: 0.8 0.15 200;
+
+    /* Sidebar */
+    --sidebar: 0.08 0.01 220;
+    --sidebar-foreground: 0.9 0.12 200;
+    --sidebar-primary: 0.55 0.22 250;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.12 0.02 220;
+    --sidebar-accent-foreground: 0.9 0.12 200;
+    --sidebar-border: 0.25 0.05 210;
+    --sidebar-ring: 0.88 0.2 195;
+
+    /* Jarvis-specific tokens */
+    --jarvis-cyan: oklch(0.88 0.2 195);
+    --jarvis-blue: oklch(0.55 0.22 250);
+    --jarvis-blue-bright: oklch(0.65 0.26 250);
+    --jarvis-glow-cyan: 0 0 8px oklch(0.88 0.2 195 / 0.8), 0 0 20px oklch(0.88 0.2 195 / 0.4), 0 0 40px oklch(0.88 0.2 195 / 0.2);
+    --jarvis-glow-blue: 0 0 8px oklch(0.65 0.26 250 / 0.8), 0 0 20px oklch(0.65 0.26 250 / 0.4), 0 0 40px oklch(0.65 0.26 250 / 0.2);
+    --jarvis-glow-intense: 0 0 15px oklch(0.88 0.2 195 / 1), 0 0 35px oklch(0.88 0.2 195 / 0.7), 0 0 70px oklch(0.88 0.2 195 / 0.4);
+    --jarvis-panel-bg: oklch(0.08 0.01 220 / 0.8);
+    --jarvis-scan-line: oklch(0.88 0.2 195 / 0.03);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Jarvis HUD Animations ──────────────────────────────────────────────── */
+@layer utilities {
+  /* Scanline overlay */
+  .jarvis-scanlines::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      var(--jarvis-scan-line) 2px,
+      var(--jarvis-scan-line) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow text effects */
+  .glow-cyan {
+    color: var(--jarvis-cyan);
+    text-shadow: var(--jarvis-glow-cyan);
+  }
+
+  .glow-blue {
+    color: oklch(0.65 0.26 250);
+    text-shadow: var(--jarvis-glow-blue);
+  }
+
+  .glow-intense {
+    text-shadow: var(--jarvis-glow-intense);
+  }
+
+  /* Panel styles */
+  .hud-panel {
+    background: var(--jarvis-panel-bg);
+    border: 1px solid oklch(0.88 0.2 195 / 0.2);
+    backdrop-filter: blur(8px);
+    position: relative;
+  }
+
+  .hud-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid oklch(0.88 0.2 195 / 0.05);
+    pointer-events: none;
+  }
+
+  /* Corner bracket decoration */
+  .hud-corners {
+    position: relative;
+  }
+
+  .hud-corners::before,
+  .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--jarvis-cyan);
+  }
+
+  .hud-corners::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+
+  .hud-corners::after {
+    top: 0;
+    right: 0;
+    border-top: 2px solid;
+    border-right: 2px solid;
+  }
+}
+
+/* ─── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.65 0.26 250 / 0.7);
+    transform: scale(1);
+  }
+  70% {
+    box-shadow: 0 0 0 20px oklch(0.65 0.26 250 / 0);
+    transform: scale(1.02);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.65 0.26 250 / 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-ring-listening {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.88 0.2 195 / 0.8), 0 0 20px oklch(0.88 0.2 195 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 25px oklch(0.88 0.2 195 / 0), 0 0 40px oklch(0.88 0.2 195 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.88 0.2 195 / 0), 0 0 20px oklch(0.88 0.2 195 / 0.4);
+  }
+}
+
+@keyframes rotate-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-ring-reverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.7; }
+  94% { opacity: 1; }
+  95% { opacity: 0.8; }
+  96% { opacity: 1; }
+}
+
+@keyframes data-scroll {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes sweep-line {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(200%); }
+}
+
+@keyframes hud-intro {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes grid-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ─── Animation Classes ───────────────────────────────────────────────────── */
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-pulse-ring-listening {
+  animation: pulse-ring-listening 1.2s ease-in-out infinite;
+}
+
+.animate-rotate-ring {
+  animation: rotate-ring 4s linear infinite;
+}
+
+.animate-rotate-ring-reverse {
+  animation: rotate-ring-reverse 6s linear infinite;
+}
+
+.animate-flicker {
+  animation: flicker 6s infinite;
+}
+
+.animate-data-scroll {
+  animation: data-scroll 20s linear infinite;
+}
+
+.animate-blink {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+.animate-hud-intro {
+  animation: hud-intro 0.6s ease-out forwards;
+}
+
+.animate-sweep-line {
+  animation: sweep-line 2s linear infinite;
+}
